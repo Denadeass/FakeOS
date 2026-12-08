@@ -1,0 +1,32 @@
+
+workflows:
+  fakeos:
+    name: FakeOS IPA
+    max_build_duration: 120
+    instance_type: mac_mini_m2
+
+    environment:
+      ios_signing:
+        distribution_type: ad_hoc
+        bundle_identifier: app.pepper9258.obsidian3286
+      xcode: latest
+
+    scripts:
+      - name: Extract project
+        script: |
+          unzip -o FakeOS_for_signing.zip -d "$CM_BUILD_DIR/source"
+
+      - name: Configure signing
+        script: |
+          cd "$CM_BUILD_DIR/source/FakeOS"
+          xcode-project use-profiles
+
+      - name: Build IPA
+        script: |
+          xcode-project build-ipa \
+            --project "$CM_BUILD_DIR/source/FakeOS/FakeOS.xcodeproj" \
+            --scheme FakeOS
+
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
