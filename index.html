@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111827"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="FakeOS"><link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="style.css"><title>FakeOS</title></head>
+<body><div class="phone">
+<div class="status"><span id="clock">9:41</span><span>▮▮▮　◉　▰</span></div>
+<main>
+<section id="lock" class="lock"><div id="date"></div><div class="big">9:41</div><button id="unlock">Нажмите, чтобы открыть</button></section>
+<section id="home" class="home hidden">
+<div class="widgets"><div>Погода <b>☀️ 18°</b><small>Ясно</small></div><div id="calendar">СРЕДА <b>9</b><small>Нет событий</small></div></div>
+<div id="apps" class="apps"></div><div id="dock" class="dock"></div>
+</section>
+<section id="app" class="app hidden"><header><button id="back">‹</button><b id="title">Приложение</b><button id="more">•••</button></header><div id="content"></div></section>
+<section id="control" class="control hidden"><b>Пункт управления</b><button id="close">Готово</button><div class="tiles">✈️　Wi-Fi　Bluetooth　🌙</div><div class="tiles">Яркость　━━━━━━━━━━</div><div class="tiles">Громкость　━━━━━━━━</div></section>
+</main><div class="homebar" id="homebar"></div></div><script src="app.js"></script></body></html>
